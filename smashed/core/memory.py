@@ -155,8 +155,8 @@ def apply(state: State, event: AnyEvent) -> State:
             )
         case Read():
             return _read(state, event.reading)
-        case Said(speaker="ruth", cut=True):
-            return _cut_off(state, event.text)
+        case Said(speaker="ruth") if state.turn and not state.closing:
+            return _heard(state, event.text)
         case Closing():
             return replace(state, closing=event.reason)
         case Ended():
@@ -269,13 +269,13 @@ def _push(
     return replace(belief, weight=weight, stage=stage, sources=(*belief.sources, source))
 
 
-def _cut_off(state: State, heard: str) -> State:
-    """The caller talked over her. A detail she never got to say does not take hold."""
+def _heard(state: State, heard: str) -> State:
+    """Only what the caller heard counts. If they talked over a detail, it does not take hold."""
     said = stems(heard)
     beliefs = {}
     for name, belief in state.beliefs.items():
         old = state.beliefs_before.get(name)
-        changed = old is None or old.stage != belief.stage
+        changed = belief.held and (old is None or old.stage != belief.stage)
         if changed and not belief.key & said:
             if old is not None:
                 beliefs[name] = old
