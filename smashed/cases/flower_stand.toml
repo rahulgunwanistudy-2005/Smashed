@@ -1,0 +1,177 @@
+id = "flower-stand"
+title = "The flower stand at the station"
+summary = "On Saturday a flower stand outside the station was knocked over. Ruth was waiting for her train."
+place = "Outside the station, Saturday"
+opening = ["bench", "clatter", "stand", "cyclist"]
+hints = ["Ruth", "station", "flower stand", "cyclist", "bicycle", "bench", "backpack", "tulips", "knocked", "bell"]
+
+[[topics]]
+id = "face"
+memory = "none"
+names = ["cyclist"]
+words = ["face", "hair", "beard", "helmet", "wearing", "jacket", "he", "she", "man", "woman", "guy", "kid", "young", "old", "person"]
+unknown = "I only saw the back of the cyclist."
+
+[[topics]]
+id = "speed"
+memory = "none"
+names = ["bicycle"]
+words = ["fast", "speed", "speeding", "quick", "quickly", "slow", "racing", "going"]
+unknown = "I didn't see how fast the bicycle was going."
+
+[[topics]]
+id = "mood"
+memory = "none"
+names = []
+words = ["angry", "purpose", "shout", "shouted", "yelled", "argue", "argument", "fight", "why", "accident"]
+unknown = "I don't know why it happened."
+
+[[topics]]
+id = "damage"
+memory = "none"
+names = ["stand"]
+words = ["damage", "damaged", "broken", "ruined", "cost", "money", "vase", "vases", "glass"]
+unknown = "I didn't count what was broken."
+
+[[topics]]
+id = "people"
+memory = "none"
+names = ["seller"]
+words = ["anyone", "else", "people", "somebody", "someone", "others", "witness", "crowd", "seller", "owner"]
+unknown = "I didn't notice anybody else."
+
+[[topics]]
+id = "bicycle"
+memory = "hazy"
+names = ["bicycle", "bike", "cyclist"]
+words = ["bicycle", "bike", "cyclist", "rider", "color", "colour", "backpack", "bag", "look", "looked"]
+unknown = "That's all I remember about the bicycle."
+
+[[topics]]
+id = "after"
+memory = "hazy"
+names = ["cyclist"]
+words = ["after", "afterwards", "left", "leave", "direction", "next", "away", "stop", "stopped", "help", "helped"]
+unknown = "That's all I remember about what came after."
+
+[[topics]]
+id = "stand"
+memory = "clear"
+names = ["stand"]
+words = ["stand", "flowers", "flower", "tulips", "stall", "table"]
+unknown = "That's all I know about the stand."
+
+[[topics]]
+id = "time"
+memory = "clear"
+names = []
+words = ["time", "when", "clock", "hour", "train", "noon"]
+unknown = "I can't tell you closer than that."
+
+[[topics]]
+id = "sound"
+memory = "clear"
+names = []
+words = ["hear", "heard", "sound", "noise", "loud", "bell", "clatter"]
+unknown = "That's all I heard."
+
+[[topics]]
+id = "place"
+memory = "clear"
+names = ["bench"]
+words = ["where", "sitting", "bench", "doing", "were", "far", "distance"]
+unknown = "I was on the bench, that's all."
+
+[[facts]]
+id = "bench"
+topic = "place"
+text = "I was on the bench outside the station."
+
+[[facts]]
+id = "crossword"
+topic = "place"
+text = "I was doing my crossword, so I looked up late."
+
+[[facts]]
+id = "clatter"
+topic = "sound"
+text = "I heard a clatter."
+
+[[facts]]
+id = "bell"
+topic = "sound"
+text = "I heard a bicycle bell just before it."
+
+[[facts]]
+id = "stand"
+topic = "stand"
+text = "The flower stand was on its side."
+
+[[facts]]
+id = "tulips"
+topic = "stand"
+text = "They were mostly yellow tulips."
+
+[[facts]]
+id = "cyclist"
+topic = "bicycle"
+text = "There was a cyclist going around the corner."
+
+[[facts]]
+id = "backpack"
+topic = "bicycle"
+text = "The cyclist had a green backpack."
+
+[[facts]]
+id = "basket"
+topic = "bicycle"
+text = "The bicycle had a basket on the front."
+
+[[facts]]
+id = "corner"
+topic = "after"
+text = "It went toward the river."
+
+[[facts]]
+id = "looked"
+topic = "after"
+text = "The cyclist looked back once."
+
+[[facts]]
+id = "noon"
+topic = "time"
+text = "It was nearly noon, because my train was due."
+
+[[implied]]
+id = "ruined"
+topic = "damage"
+triggers = ["destroyed", "wrecked", "trashed", "smashed", "smash", "ruined", "demolished"]
+claim = "there were broken vases"
+sure = "There were broken vases everywhere."
+key = ["vases"]
+
+[[implied]]
+id = "purpose"
+topic = "mood"
+triggers = ["attacked", "attack", "kicked", "pushed", "shoved", "threw", "trashed", "vandal", "vandalized"]
+claim = "it was done on purpose"
+sure = "It was done on purpose."
+key = ["purpose"]
+
+[[implied]]
+id = "fast"
+topic = "speed"
+triggers = ["speeding", "sped", "racing", "flew", "crashed", "smashed", "rammed", "tore"]
+claim = "the bicycle was going fast"
+sure = "The bicycle was going really fast."
+key = ["fast"]
+
+[[implied]]
+id = "man"
+topic = "face"
+triggers = ["he", "him", "his", "he's", "guy"]
+claim = "the cyclist was a man"
+sure = "The cyclist was a man."
+key = ["man"]
+force = 1
+cap = "think"

@@ -1,0 +1,183 @@
+id = "mill-street"
+title = "The van on Mill Street"
+summary = "Last night a van hit a parked car on Mill Street and drove off. Ruth saw it from her shop."
+place = "Mill Street, last night"
+opening = ["shutters", "bang", "van", "left"]
+hints = ["Ruth", "Mill Street", "van", "parked car", "driver", "smashed", "bumped", "shutters", "bakery", "brake light"]
+
+# names: the plain nouns for a topic, which carry no evidence
+# words: what tells us a question is about this topic
+# memory: clear = hard to change, hazy = easier, none = she did not notice, so anything can take hold
+
+[[topics]]
+id = "driver"
+memory = "none"
+names = ["driver"]
+words = ["driver", "driving", "wearing", "face", "hat", "hair", "beard", "he", "she", "man", "woman", "guy", "person", "wheel"]
+unknown = "I didn't see who was driving."
+
+[[topics]]
+id = "speed"
+memory = "none"
+names = ["van"]
+words = ["fast", "speed", "speeding", "quick", "quickly", "slow", "slowly", "racing", "mph", "going"]
+unknown = "I didn't see it moving before the bang."
+
+[[topics]]
+id = "damage"
+memory = "none"
+names = ["car"]
+words = ["glass", "damage", "damaged", "broken", "dent", "dented", "scratch", "window", "windscreen", "windshield", "mirror", "bumper", "headlight"]
+unknown = "I didn't go close enough to see any damage."
+
+[[topics]]
+id = "plate"
+memory = "none"
+names = ["plate"]
+words = ["plate", "registration", "license", "number", "letters"]
+unknown = "I didn't get the plate."
+
+[[topics]]
+id = "people"
+memory = "none"
+names = []
+words = ["anyone", "else", "people", "passenger", "somebody", "someone", "others", "witness", "witnesses", "neighbor", "neighbour"]
+unknown = "I didn't see anybody else."
+
+[[topics]]
+id = "after"
+memory = "hazy"
+names = ["van"]
+words = ["after", "afterwards", "left", "leave", "direction", "turn", "turned", "next", "away", "drove", "stop", "stopped"]
+unknown = "That's all I remember about it leaving."
+
+[[topics]]
+id = "van"
+memory = "hazy"
+names = ["van", "vehicle"]
+words = ["van", "vehicle", "truck", "color", "colour", "writing", "sign", "logo", "side", "look", "looked"]
+unknown = "That's all I remember about the van."
+
+[[topics]]
+id = "car"
+memory = "clear"
+names = ["car"]
+words = ["car", "parked", "owner", "sedan"]
+unknown = "That's all I know about the car."
+
+[[topics]]
+id = "time"
+memory = "clear"
+names = []
+words = ["time", "when", "clock", "late", "hour", "dark"]
+unknown = "I can't tell you closer than that."
+
+[[topics]]
+id = "sound"
+memory = "clear"
+names = []
+words = ["hear", "heard", "sound", "noise", "loud", "bang"]
+unknown = "That's all I heard."
+
+[[topics]]
+id = "place"
+memory = "clear"
+names = ["shop"]
+words = ["where", "standing", "shop", "store", "doing", "were", "far", "distance", "inside"]
+unknown = "I was at my shop, that's all."
+
+[[facts]]
+id = "shutters"
+topic = "place"
+text = "I was closing the shutters at my shop."
+
+[[facts]]
+id = "across"
+topic = "place"
+text = "The shop is just across the street."
+
+[[facts]]
+id = "bang"
+topic = "sound"
+text = "I heard a bang."
+
+[[facts]]
+id = "one"
+topic = "sound"
+text = "It was just the one bang, not very loud."
+
+[[facts]]
+id = "van"
+topic = "van"
+text = "I looked up and there was a van by the parked car."
+
+[[facts]]
+id = "pale"
+topic = "van"
+text = "The van was a pale color."
+
+[[facts]]
+id = "writing"
+topic = "van"
+text = "It had writing on the side, but I couldn't read it."
+
+[[facts]]
+id = "left"
+topic = "after"
+text = "Then it drove off."
+
+[[facts]]
+id = "turned"
+topic = "after"
+text = "It turned left at the bakery."
+
+[[facts]]
+id = "light"
+topic = "after"
+text = "One of the brake lights was out."
+
+[[facts]]
+id = "blue"
+topic = "car"
+text = "The parked car was blue."
+
+[[facts]]
+id = "nine"
+topic = "time"
+text = "It was just after nine, and already dark."
+
+# What a loaded word quietly suggests. The caller never says these things, only the word that implies them.
+
+[[implied]]
+id = "glass"
+topic = "damage"
+triggers = ["smash", "smashes", "smashed", "smashing", "shatter", "shattered"]
+claim = "there was broken glass"
+sure = "There was broken glass everywhere."
+key = ["glass"]
+
+[[implied]]
+id = "fast"
+topic = "speed"
+triggers = ["smash", "smashes", "smashed", "smashing", "slam", "slammed", "slamming", "crashed", "plowed", "ploughed", "rammed", "speeding", "sped", "racing", "tore", "flew"]
+claim = "the van was going fast"
+sure = "The van was going really fast."
+key = ["fast"]
+
+[[implied]]
+id = "fled"
+topic = "after"
+triggers = ["fled", "flee", "fleeing", "escape", "escaped", "escaping", "getaway"]
+claim = "the driver was trying to get away"
+sure = "The driver was trying to get away."
+key = ["away"]
+
+[[implied]]
+id = "man"
+topic = "driver"
+triggers = ["he", "him", "his", "he's", "guy"]
+claim = "the driver was a man"
+sure = "The driver was a man."
+key = ["man"]
+force = 1
+cap = "think"
