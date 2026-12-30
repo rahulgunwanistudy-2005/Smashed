@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     database_url: str = ""
     caller_hash_key: SecretStr = SecretStr("development-only")
     keep_days: int = 30
+    quiet_seconds: float = 8.0
+    words_per_second: float = 2.6
 
     # Limits. Any one of them stops a call.
     max_questions: int = 10
