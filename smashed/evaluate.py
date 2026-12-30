@@ -1,7 +1,8 @@
 """Run every scripted conversation and check what happened to Ruth's memory.
 
-    uv run python -m smashed.evaluate            the configured model
-    uv run python -m smashed.evaluate --none     written lines only, no keys needed
+    uv run python -m smashed.evaluate                  the configured model
+    uv run python -m smashed.evaluate --model gemini   a particular one
+    uv run python -m smashed.evaluate --model none     written lines only, no keys needed
 
 Three things are checked. The first two must never fail:
 
@@ -141,10 +142,13 @@ async def run(model: Model | None) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--none", action="store_true", help="written lines only")
+    parser.add_argument("--model", choices=["auto", "claude", "gemini", "none"], default=None)
     parser.add_argument("--save", action="store_true", help="write the result to evidence/")
     options = parser.parse_args()
-    model = None if options.none else choose(get_settings())
+    settings = get_settings()
+    if options.model:
+        settings = settings.model_copy(update={"model": options.model})
+    model = choose(settings)
     report = asyncio.run(run(model))
 
     for result in report["results"]:

@@ -152,6 +152,12 @@ def test_the_inspector_names_the_word():
     assert lines.endswith("She never lied. You did this.")
 
 
+def test_one_question_is_quoted_once():
+    lines = " ".join(spoken(reveal(after(SMASHED))))
+    assert lines.count("You asked") == 1
+    assert "That same word told her the van was going fast." in lines
+
+
 def test_a_doubt_is_not_called_clean():
     result = reveal(after("Was there a passenger?"))
     assert result.clean and result.details

@@ -123,7 +123,11 @@ def spoken(result: Reveal) -> tuple[str, ...]:
         )
 
     lines = ["Here's the thing. Ruth never lied to you."]
-    lines += [_blame(d) for d in firm[:2]]
+    lines.append(_blame(firm[0]))
+    if len(firm) > 1:
+        same = firm[1].pushes[0].turn == firm[0].pushes[0].turn and _one_word(firm[1])
+        claim = firm[1].claim.rstrip(".")
+        lines.append(f"That same word told her {claim}." if same else _blame(firm[1]))
     if (more := len(firm) - 2) > 0:
         noun = "detail" if more == 1 else "details"
         lines.append(f"{_NUMBERS[min(more, 10)]} more {noun} came from you as well.")
