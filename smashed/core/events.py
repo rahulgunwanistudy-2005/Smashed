@@ -64,8 +64,11 @@ class Started(Event):
 
 
 class Asked(Event):
+    """`at` is when the caller began to speak, so the reveal can play the question back."""
+
     type: Literal["asked"] = "asked"
     text: str
+    until: float = 0.0
 
 
 class Read(Event):
@@ -99,6 +102,8 @@ class Timed(Event):
     """How long one answer took, in milliseconds from the caller's final words."""
 
     type: Literal["timed"] = "timed"
+    text: str
+    """All of it, as sent. What was heard is in the Said event that follows."""
     read_ms: float
     first_word_ms: float
     done_ms: float

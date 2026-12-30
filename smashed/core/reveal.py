@@ -19,6 +19,7 @@ class Push(Shape):
     how: How
     turn: int
     at: float
+    until: float
 
 
 class Detail(Shape):
@@ -67,6 +68,7 @@ def _detail(state: State, belief: Belief) -> Detail:
                 how=source.how,
                 turn=source.turn,
                 at=question.at,
+                until=question.until,
             )
         )
     return Detail(

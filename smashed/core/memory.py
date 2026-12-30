@@ -83,6 +83,7 @@ class Question:
     turn: int
     text: str
     at: float
+    until: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -109,7 +110,11 @@ class State:
     told: tuple[str, ...] = ()
     settled: frozenset[str] = frozenset()
     answer: Answer = Answer()
+    answered: bool = True
+    """False from a question until her answer to it has been heard, or cut off."""
     closing: str | None = None
+    revealed: bool = False
+    """True once she has given her last statement, and the caller may be told."""
     ended: str | None = None
     recording: Recorded | None = None
     # what she believed and had told before this question, and before the one that led to it
@@ -147,20 +152,23 @@ def apply(state: State, event: AnyEvent) -> State:
             return replace(
                 state,
                 turn=turn,
-                questions=(*state.questions, Question(turn, event.text, event.at)),
+                questions=(*state.questions, Question(turn, event.text, event.at, event.until)),
                 beliefs_earlier=state.beliefs_before,
                 beliefs_before=state.beliefs,
                 told_before=state.told,
                 answer=Answer(),
+                answered=False,
             )
         case Read():
             return _read(state, event.reading)
-        case Said(speaker="ruth") if state.turn and not state.closing:
-            return _heard(state, event.text)
+        case Said(speaker="ruth") if not state.answered:
+            return replace(_heard(state, event.text), answered=True)
+        case Said(speaker="ruth") if state.closing:
+            return replace(state, revealed=True)
         case Closing():
             return replace(state, closing=event.reason)
         case Ended():
-            return replace(state, ended=event.reason)
+            return replace(state, ended=event.reason, revealed=True)
         case Recorded():
             return replace(state, recording=event)
         case Started():
