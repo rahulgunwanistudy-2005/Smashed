@@ -1,0 +1,10 @@
+{
+  "caller": "simulator",
+  "signal": "SIGKILL",
+  "seconds_from_kill_to_next_answer": 1.23,
+  "before": "Smashed... yes. I think there was broken glass. I think the van was going fast.",
+  "after": "There was broken glass everywhere.",
+  "remembered_across_the_kill": true,
+  "reveal": "Thank you. Ruth, one more time, from the start. What did you see? I was closing the shutters at my shop. I heard a bang. I looked up and there was a van by the parked car. Then it drove off. There was broken glass everywhere. I think the van was going fast. Here's the thing. Ruth never lied to you. She says there was broken glass. She never saw that. You asked: \"How fast was the van going when it smashed into the car?\" One word did it: smashed. That same word told her the van was going fast. She never lied. You did this. Your case number is 5, 1, 8... 6, 9, 4. Type it in on our site to see her two statements. Call back, and ask her better.",
+  "events_stored": 18
+}
