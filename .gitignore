@@ -26,3 +26,9 @@ dist/
 .DS_Store
 *.log
 recordings/
+
+# local tools
+.claude/
+.shots/
+web/test-results/
+web/playwright-report/
