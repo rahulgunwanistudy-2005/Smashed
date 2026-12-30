@@ -11,6 +11,7 @@ import httpx2
 import pytest
 import uvicorn
 
+from smashed import app as app_module
 from smashed.app import create_app
 from smashed.call import session as session_module
 from smashed.config import Settings
@@ -352,3 +353,30 @@ async def test_case_numbers_cannot_be_guessed_quickly():
         codes = [(await web.get(f"/api/calls/{n:06d}")).status_code for n in range(12)]
         assert codes[:10] == [404] * 10
         assert codes[-1] == 429
+
+
+async def test_twilios_copy_of_a_recording_is_deleted_too(monkeypatch):
+    deleted = []
+
+    class Twilio:
+        def __init__(self, **options: Any) -> None: ...
+        async def __aenter__(self) -> Any:
+            return self
+
+        async def __aexit__(self, *error: Any) -> None: ...
+        async def delete(self, url: str, **options: Any) -> httpx2.Response:
+            deleted.append(url)
+            return httpx2.Response(204)
+
+    async with server() as app:
+        call = await dial(app).__aenter__()
+        await call.listen()
+        await call.hang_up()
+        await call.post(
+            "/twilio/recording", {"RecordingSid": "RE123", "RecordingStatus": "completed"}
+        )
+        found = await app.state.desk.store.by_id(call.sid)
+        monkeypatch.setattr(app_module.httpx2, "AsyncClient", Twilio)
+        await app_module._erase(app.state.desk, found)
+        assert deleted and deleted[0].endswith("/Recordings/RE123.json")
+        assert await app.state.desk.store.by_id(call.sid) is None

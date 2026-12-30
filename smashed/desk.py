@@ -12,7 +12,7 @@ from contextlib import suppress
 from smashed.call import messages as relay
 from smashed.call.session import Gone, Session
 from smashed.config import Settings
-from smashed.core.case import FIRST_CASE, SECOND_CASE, load_cases
+from smashed.core.case import FIRST_CASE, load_cases, other_case
 from smashed.core.events import AnyEvent, Ended
 from smashed.core.memory import rebuild
 from smashed.core.reveal import reveal
@@ -91,7 +91,7 @@ class Desk:
                 continue
             if not reveal(state).clean:
                 return call.case_id
-            return SECOND_CASE if call.case_id == FIRST_CASE else FIRST_CASE
+            return other_case(call.case_id)
         return FIRST_CASE
 
     # --- running it

@@ -59,11 +59,24 @@ def create_app(settings: Settings | None = None, store: Store | None = None) -> 
 async def _tidy(desk: Desk) -> None:
     """Delete calls once they are older than we said we would keep them."""
     while True:
-        with suppress(Exception):
-            gone = await desk.store.purge(now() - desk.settings.keep_days * 86_400)
-            if gone:
-                log.info("deleted %d old calls", gone)
+        try:
+            for call in await desk.store.older_than(now() - desk.settings.keep_days * 86_400):
+                await _erase(desk, call)
+                log.info("deleted call %s, %d days old", call.id, desk.settings.keep_days)
+        except Exception:
+            log.exception("could not delete old calls; will try again")
         await asyncio.sleep(3600)
+
+
+async def _erase(desk: Desk, call: Call) -> None:
+    """Delete everything about a call, starting with the recording that Twilio holds."""
+    if sid := await _recording_sid(desk, call):
+        async with httpx2.AsyncClient(timeout=20) as client:
+            url = _recording_url(desk.settings, sid) + ".json"
+            gone = await client.delete(url, auth=_auth(desk.settings))
+        if gone.status_code not in (204, 404):
+            raise RuntimeError(f"Twilio kept recording {sid}: {gone.status_code}")
+    await desk.store.delete(call.id)
 
 
 # --- Twilio's side --------------------------------------------------------------------------
@@ -197,7 +210,7 @@ class Question(BaseModel):
 
 
 def _player_routes(app: FastAPI, desk: Desk, settings: Settings) -> None:
-    starts = Window(20, 3600)
+    starts = Window(settings.starts_per_hour, 3600)
     misses = Window(10, 60)
     asks = Window(40, 60)
 
@@ -298,14 +311,10 @@ def _player_routes(app: FastAPI, desk: Desk, settings: Settings) -> None:
 
     @app.delete("/api/calls/{code}", status_code=204)
     async def forget(call: Found) -> None:
-        """Delete everything about a call, the recording at Twilio included."""
-        if sid := await _recording_sid(desk, call):
-            async with httpx2.AsyncClient(timeout=20) as client:
-                url = _recording_url(settings, sid) + ".json"
-                gone = await client.delete(url, auth=_auth(settings))
-            if gone.status_code not in (204, 404):
-                raise HTTPException(502, "Twilio didn't delete the recording. Try again.")
-        await desk.store.delete(call.id)
+        try:
+            await _erase(desk, call)
+        except (RuntimeError, httpx2.HTTPError) as error:
+            raise HTTPException(502, "The recording wasn't deleted. Try again.") from error
 
 
 async def _recording_sid(desk: Desk, call: Call) -> str | None:

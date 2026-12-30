@@ -110,3 +110,7 @@ def load_cases() -> dict[str, Case]:
 
 FIRST_CASE = "mill-street"
 SECOND_CASE = "flower-stand"
+
+
+def other_case(case_id: str) -> str:
+    return SECOND_CASE if case_id == FIRST_CASE else FIRST_CASE

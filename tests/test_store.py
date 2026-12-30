@@ -58,12 +58,14 @@ async def test_a_case_number_is_never_given_twice(store):
     await store.delete(call.id)
 
 
-async def test_old_calls_are_deleted_with_their_events(store):
+async def test_old_calls_can_be_found_and_deleted_with_their_events(store):
     old, new = a_call(created=1.0), a_call()
     for call in (old, new):
         await store.create(call)
         await store.append(call.id, interrogate("What did you see?")[0])
-    assert await store.purge(before=100.0) >= 1
+    found = await store.older_than(100.0)
+    assert old in found and new not in found
+    await store.delete(old.id)
     assert await store.by_id(old.id) is None
     assert await store.events(old.id) == []
     assert await store.by_id(new.id) == new

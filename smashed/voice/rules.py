@@ -151,6 +151,9 @@ def _plants(case: Case, plain: str, topic: str | None) -> tuple[Plant, ...]:
             continue
         subject = _subject(case, parts.get("s", ""), topic)
         article = parts.get("a", "")
+        if owned := re.fullmatch(rf"({nouns})'s (.+)", rest):
+            # "the driver's hat" says the driver had a hat
+            subject, rest, claim = f"the {owned[1]}", owned[2], "{s} had a {x}"
         text = claim.format(
             s=subject,
             x=rest,

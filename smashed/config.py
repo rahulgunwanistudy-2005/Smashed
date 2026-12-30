@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     max_calls_per_caller: int = 12
     max_calls_per_day: int = 200
     max_calls_at_once: int = 8
+    starts_per_hour: int = 20
+    """Calls one visitor may start from the web page."""
 
     @property
     def live(self) -> bool:

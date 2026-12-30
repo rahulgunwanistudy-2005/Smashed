@@ -46,7 +46,7 @@ class Store(Protocol):
     async def append(self, call_id: str, event: AnyEvent) -> None: ...
     async def events(self, call_id: str) -> list[AnyEvent]: ...
     async def delete(self, call_id: str) -> None: ...
-    async def purge(self, before: float) -> int: ...
+    async def older_than(self, before: float) -> list[Call]: ...
     async def paused(self) -> bool: ...
     async def pause(self, value: bool) -> None: ...
 
@@ -91,11 +91,8 @@ class MemoryStore:
         self._calls.pop(call_id, None)
         self._events.pop(call_id, None)
 
-    async def purge(self, before: float) -> int:
-        old = [c.id for c in self._calls.values() if c.created < before]
-        for call_id in old:
-            await self.delete(call_id)
-        return len(old)
+    async def older_than(self, before: float) -> list[Call]:
+        return [c for c in self._calls.values() if c.created < before]
 
     async def paused(self) -> bool:
         return self._paused
@@ -178,9 +175,9 @@ class PostgresStore:
     async def delete(self, call_id: str) -> None:
         await self._pool.execute("delete from calls where id = $1", call_id)
 
-    async def purge(self, before: float) -> int:
-        done = await self._pool.execute("delete from calls where created < $1", before)
-        return int(done.split()[-1])
+    async def older_than(self, before: float) -> list[Call]:
+        rows = await self._pool.fetch("select * from calls where created < $1", before)
+        return [Call(**dict(r)) for r in rows]
 
     async def paused(self) -> bool:
         return bool(await self._pool.fetchval("select on_ from switches where name = 'paused'"))

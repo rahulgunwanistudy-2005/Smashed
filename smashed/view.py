@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from smashed.core.case import load_cases
+from smashed.core.case import load_cases, other_case
 from smashed.core.events import AnyEvent, Asked, Said
 from smashed.core.memory import State, rebuild
 from smashed.core.reveal import Reveal, reveal
@@ -36,6 +36,8 @@ class CallView(BaseModel):
     reveal: Reveal | None = None
     """Empty until Ruth has given her last statement. Nothing before that may hint at it."""
     recording: bool = False
+    next_case: str = ""
+    """The same case again, or the other one after a clean statement."""
 
 
 def view(call: Call, events: list[AnyEvent], speaking: Turn | None, most: int) -> CallView:
@@ -49,6 +51,7 @@ def view(call: Call, events: list[AnyEvent], speaking: Turn | None, most: int) -
     transcript = _transcript(events)
     if speaking:
         transcript.append(speaking)
+    result = reveal(state) if state.revealed and state.turn else None
     return CallView(
         code=call.code,
         channel=call.channel,
@@ -56,7 +59,8 @@ def view(call: Call, events: list[AnyEvent], speaking: Turn | None, most: int) -
         case=about,
         transcript=tuple(transcript),
         questions_left=max(0, most - state.turn),
-        reveal=reveal(state) if state.revealed and state.turn else None,
+        reveal=result,
+        next_case=other_case(case.id) if result and result.clean else case.id,
         recording=state.recording is not None,
     )
 
