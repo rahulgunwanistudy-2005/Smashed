@@ -19,7 +19,7 @@ Lane markings already have a grammar that every driver knows. We use it:
 | Wet road | `#2B3740` | Text on white, tyre marks |
 | Road paint | `#F3F6F5` | The sheet, text on asphalt |
 | Kerb | `#C3CCCF` | Pavement, quiet surfaces |
-| Lane yellow | `#FFC629` | The line, and the call button. Nowhere else |
+| Lane yellow | `#FFC629` | The line, and the main button. Only on asphalt |
 | Brake light | `#C8102E` | False details only, as a solid patch or on white |
 
 Every text pairing passes WCAG AA. Brake light on asphalt is 1.5 to 1, so it is never used. A false detail is also marked by a solid underline, never by colour alone.
@@ -52,17 +52,16 @@ Left-aligned throughout. The road runs top to bottom, so scrolling is driving.
 |      |  [ Call from this page ]       |      |
 ```
 
-**Live page.** The sheet, with Ruth's statement writing itself. The caller's questions are small, beside it. No marks, no colour, no hint.
+**Live page.** The sheet, with Ruth's statement writing itself. The caller's questions are small, in the margin beside each answer. No marks, no colour, no hint.
 
 ```
-|  Ruth's statement                               |
-|                                                 |
-|  I was closing the shutters. I heard a bang.    |
-|  There was a van.                               |
-|                          You: What did you see? |
+|  Ruth's statement                                       |
+|                       I was closing the shutters.       |
+|                       I heard a bang.                   |
+|  What did you see?    It was just the one bang.         |
 ```
 
-**The reveal.** Two lanes. What she first said, and what she says now.
+**The reveal.** The sheet gives way to the road. Yellow cannot be seen on white, so the line needs the asphalt, and the change of ground marks the moment. Two lanes. What she first said, and what she says now.
 
 ```
 |  First                 :  Now                    |
@@ -77,7 +76,7 @@ Left-aligned throughout. The road runs top to bottom, so scrolling is driving.
 
 **How it works.** Plain text on the sheet: the study, what we exaggerated, how to ask better.
 
-On a phone the two lanes stack, and the line runs down the left edge.
+On a phone the two lanes stack, and the line runs down the right edge.
 
 ## Motion
 
