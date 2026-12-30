@@ -86,6 +86,8 @@ def needs_model(case: Case, question: str, plain: Reading) -> bool:
 
 def check(case: Case, question: str, plain: Reading, raw: dict[str, Any]) -> Reading:
     """Keep only what the caller really said."""
+    if raw.get("kind") == "off_topic":
+        return Reading(kind="off_topic")
     topics = {t.id for t in case.topics}
     topic = raw.get("topic")
     plants = [

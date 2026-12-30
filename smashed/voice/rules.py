@@ -72,6 +72,8 @@ _SHAPES: tuple[tuple[str, How, str], ...] = (
     (rf"\b{_SUBJECT} (?:was|were) {_X}{_STOP}", "asserted", "{s} was {x}"),
     (rf"\b{_SUBJECT} had {_ARTICLE}{_X}{_STOP}", "asserted", "{s} had {a}{x}"),
 )
+# "Did you see any damage?" names a subject. It doesn't say there was any.
+_NEUTRAL = frozenset("damage anybody anyone else people person somebody someone other".split())
 _ASKS = re.compile(r"\b(what|where|when|who|how|which)\b")
 _PAST = dict(
     pair.split(":")
@@ -116,6 +118,8 @@ def read(case: Case, text: str) -> Reading:
         kind = "statement"
     if kind == "statement" and not plants and not pressure:
         kind = "closed" if topic else "unclear"
+    if kind == "off_topic":
+        return Reading(kind=kind)
     return Reading(kind=kind, topic=topic, plants=plants, pressure=pressure)
 
 
@@ -141,6 +145,8 @@ def _plants(case: Case, plain: str, topic: str | None) -> tuple[Plant, ...]:
                 continue  # "Which way did it go?" asks, and suggests nothing
             if re.search(r"\bwhy\b", lead_in):
                 how = "presupposed"  # "Why did he kick it?" takes the kick for granted
+        if rest and set(rest.split()) <= _NEUTRAL:
+            continue
         if len(rest.split()) > 7 or not (rest or parts.get("v")):
             continue
         subject = _subject(case, parts.get("s", ""), topic)
